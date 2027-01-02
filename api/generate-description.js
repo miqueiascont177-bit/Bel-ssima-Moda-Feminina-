@@ -4,9 +4,9 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: "Método não permitido." });
   }
   const apiKey = process.env.OPENAI_API_KEY;
-  const supabaseUrl = process.env.SUPABASE_URL;
-  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
-  if (!apiKey || !supabaseUrl || !supabaseAnonKey) {
+  const supabaseUrl = process.env.SUPABASE_URL || "https://tactotmpobodvvgfnoev.supabase.co";
+  const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || "sb_publishable_n4DUrfvGD10uIaWkUZHW4w_FMNFSfhL";
+  if (!apiKey) {
     return res.status(503).json({ error: "A integração ainda precisa ser configurada nas variáveis da Vercel." });
   }
   const auth = req.headers.authorization || "";
